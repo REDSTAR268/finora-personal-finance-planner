@@ -1,0 +1,349 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: light;
+
+  --app-bg: #f1f6ff;
+  --surface: #ffffff;
+  --surface-soft: #eaf2ff;
+  --surface-hover: #e4eeff;
+  --text-main: #172b4d;
+  --text-strong: #102344;
+  --text-muted: #7183a2;
+  --border: #dce7f7;
+  --primary: #3478ed;
+  --primary-hover: #2464d3;
+  --star-color: #5d8fe8;
+  --star-opacity: 0.48;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --app-bg: #071329;
+  --surface: #101f3c;
+  --surface-soft: #152b50;
+  --surface-hover: #1b3765;
+  --text-main: #dce8ff;
+  --text-strong: #f3f7ff;
+  --text-muted: #91a6ca;
+  --border: #263d62;
+  --primary: #347cff;
+  --primary-hover: #5592ff;
+  --star-color: #a9caff;
+  --star-opacity: 0.72;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--app-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--text-main);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(104, 158, 255, 0.10), transparent 40%),
+    var(--app-bg);
+  color: var(--text-main);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+:root[data-theme='dark'] .app-shell {
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(39, 104, 220, 0.16), transparent 42%),
+    linear-gradient(135deg, #071329, #091a35 55%, #071329);
+}
+
+/* Starfield: exactly 50 stars, positioned behind the app content. */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: var(--star-color);
+  opacity: var(--star-opacity);
+  box-shadow: 0 0 7px var(--star-color);
+  will-change: opacity, transform;
+}
+
+.star-twinkle {
+  animation-name: star-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.star-falling {
+  animation-name: star-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes star-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12vh, 0);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-9vw, 115vh, 0);
+  }
+}
+
+/* Shared theme surfaces */
+.app-topbar {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-color: var(--border);
+  backdrop-filter: blur(16px);
+}
+
+.app-mobile-drawer {
+  background: var(--surface);
+  color: var(--text-main);
+}
+
+.app-icon-button {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-main);
+}
+
+/* Adapt existing Tailwind palette utilities to the active theme. */
+:root[data-theme='dark'] .bg-white {
+  background-color: var(--surface);
+}
+
+:root[data-theme='dark'] .bg-slate-50 {
+  background-color: var(--app-bg);
+}
+
+:root[data-theme='dark'] .bg-slate-100 {
+  background-color: var(--surface-soft);
+}
+
+:root[data-theme='dark'] .bg-blue-50 {
+  background-color: #172f58;
+}
+
+:root[data-theme='dark'] .bg-blue-100 {
+  background-color: #203f70;
+}
+
+:root[data-theme='dark'] .text-slate-900,
+:root[data-theme='dark'] .text-slate-800,
+:root[data-theme='dark'] .text-slate-700 {
+  color: var(--text-strong);
+}
+
+:root[data-theme='dark'] .text-slate-600,
+:root[data-theme='dark'] .text-slate-500 {
+  color: var(--text-main);
+}
+
+:root[data-theme='dark'] .text-slate-400 {
+  color: var(--text-muted);
+}
+
+:root[data-theme='dark'] .border-slate-100,
+:root[data-theme='dark'] .border-slate-200 {
+  border-color: var(--border);
+}
+
+:root[data-theme='dark'] .hover\:bg-slate-50:hover,
+:root[data-theme='dark'] .hover\:bg-slate-100:hover {
+  background-color: var(--surface-hover);
+}
+
+:root[data-theme='dark'] .hover\:text-slate-900:hover {
+  color: var(--text-strong);
+}
+
+:root[data-theme='dark'] input,
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] textarea {
+  background-color: var(--surface);
+  color: var(--text-main);
+  border-color: var(--border);
+}
+
+:root[data-theme='dark'] option {
+  background: var(--surface);
+  color: var(--text-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================
+   FINORA 2.1 — COMPACT MODE
+========================================= */
+
+:root[data-compact='true'] .app-shell .p-6 {
+  padding: 1rem;
+}
+
+:root[data-compact='true'] .app-shell .p-5 {
+  padding: 0.875rem;
+}
+
+:root[data-compact='true'] .app-shell .p-4 {
+  padding: 0.75rem;
+}
+
+:root[data-compact='true'] .app-shell .gap-8 {
+  gap: 1.25rem;
+}
+
+:root[data-compact='true'] .app-shell .gap-7 {
+  gap: 1rem;
+}
+
+:root[data-compact='true'] .app-shell .gap-6 {
+  gap: 1rem;
+}
+
+:root[data-compact='true'] .app-shell .gap-5 {
+  gap: 0.875rem;
+}
+
+:root[data-compact='true'] .app-shell .gap-4 {
+  gap: 0.75rem;
+}
+
+:root[data-compact='true'] .app-shell .space-y-8 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1.25rem;
+}
+
+:root[data-compact='true'] .app-shell .space-y-7 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+:root[data-compact='true'] .app-shell .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0.875rem;
+}
+
+/* =========================================
+   FINORA 2.1 — DARK MODE POLISH
+========================================= */
+
+:root[data-theme='dark'] .bg-emerald-50 {
+  background-color: #12382f;
+}
+
+:root[data-theme='dark'] .bg-emerald-100 {
+  background-color: #194b3d;
+}
+
+:root[data-theme='dark'] .bg-rose-50 {
+  background-color: #3b202c;
+}
+
+:root[data-theme='dark'] .bg-rose-100 {
+  background-color: #512735;
+}
+
+:root[data-theme='dark'] .bg-violet-50 {
+  background-color: #30264f;
+}
+
+:root[data-theme='dark'] .text-emerald-600,
+:root[data-theme='dark'] .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+:root[data-theme='dark'] .text-rose-500,
+:root[data-theme='dark'] .text-rose-600 {
+  color: #fda4af;
+}
+
+:root[data-theme='dark'] .text-violet-600 {
+  color: #c4b5fd;
+}
+
+:root[data-theme='dark'] .text-blue-600 {
+  color: #82b4ff;
+}
+
+:root[data-theme='dark'] .hover\:bg-rose-50:hover {
+  background-color: #512735;
+}
+
+:root[data-theme='dark'] .hover\:bg-blue-50:hover {
+  background-color: #172f58;
+}
+
+:root[data-theme='dark'] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border);
+}
