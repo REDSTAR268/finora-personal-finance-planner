@@ -1,9 +1,16 @@
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { calculateBudgetProgress } from '../utils/calculations'
 
-export default function NotificationCenter({ budgets = [], goals = [], transactions = [] }) {
-  const [open, setOpen] = useState(false)
+export default function NotificationCenter({
+  budgets = [],
+  goals = [],
+  transactions = [],
+}) {
+  const [mounted, setMounted] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const closeTimer = useRef(null)
 
   const notifications = useMemo(() => {
     const messages = []
@@ -60,16 +67,62 @@ export default function NotificationCenter({ budgets = [], goals = [], transacti
     success: 'bg-emerald-50 text-emerald-700',
   }
 
+  const openPanel = () => {
+    window.clearTimeout(closeTimer.current)
+    setMounted(true)
+
+    window.requestAnimationFrame(() => {
+      setVisible(true)
+    })
+  }
+
+  const closePanel = () => {
+    setVisible(false)
+
+    window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => {
+      setMounted(false)
+    }, 240)
+  }
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape' && mounted) {
+        closePanel()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.clearTimeout(closeTimer.current)
+    }
+  }, [mounted])
+
   return (
-    <div className="relative">
+    <>
       <button
         type="button"
-        onClick={() => setOpen((current) => !current)}
+        onClick={mounted ? closePanel : openPanel}
         aria-label={`Notifications: ${notifications.length}`}
-        aria-expanded={open}
+        aria-expanded={mounted}
         className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-xl text-slate-600 transition hover:bg-slate-50"
       >
-        ♧
+        <svg
+          viewBox="0 0 24 24"
+          className="h-[18px] w-[18px]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+          <path d="M10 21h4" />
+        </svg>
+
         {notifications.length > 0 && (
           <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">
             {notifications.length}
@@ -77,53 +130,81 @@ export default function NotificationCenter({ budgets = [], goals = [], transacti
         )}
       </button>
 
-      {open && (
-        <>
-          <button
-            type="button"
-            aria-label="Close notifications"
-            onClick={() => setOpen(false)}
-            className="fixed inset-0 z-40 cursor-default"
-          />
+      {mounted &&
+        createPortal(
+          <div className="fixed inset-0 z-[1000]">
+            <button
+              type="button"
+              aria-label="Close notifications"
+              onClick={closePanel}
+              className={`finora-notification-backdrop absolute inset-0 bg-slate-950/20 ${
+                visible ? 'is-visible' : ''
+              }`}
+            />
 
-          <section className="absolute right-0 z-50 mt-3 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-slate-100 bg-white p-4 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <h2 className="font-bold text-slate-900">Notifications</h2>
-              <span className="text-xs text-slate-400">
-                {notifications.length} alerts
-              </span>
-            </div>
+            <section
+              role="dialog"
+              aria-label="Notifications"
+              aria-modal="true"
+              className={`finora-notification-panel absolute right-4 top-16 w-[min(360px,calc(100vw-2rem))] rounded-2xl border border-slate-100 bg-white p-4 shadow-2xl ${
+                visible ? 'is-visible' : ''
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="font-bold text-slate-900">
+                  Notifications
+                </h2>
 
-            <div className="mt-4 max-h-80 space-y-3 overflow-y-auto">
-              {notifications.length > 0 ? (
-                notifications.map((notification) => (
-                  <article
-                    key={notification.id}
-                    className={`rounded-xl p-3 ${styles[notification.type]}`}
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-slate-400">
+                    {notifications.length} alerts
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={closePanel}
+                    aria-label="Close notifications"
+                    className="rounded-lg px-2 py-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                   >
-                    <p className="text-sm font-bold">
-                      {notification.title}
-                    </p>
-                    <p className="mt-1 text-xs opacity-80">
-                      {notification.description}
-                    </p>
-                  </article>
-                ))
-              ) : (
-                <div className="py-8 text-center">
-                  <p className="text-2xl">✓</p>
-                  <p className="mt-2 text-sm font-semibold text-slate-700">
-                    You're all caught up
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">
-                    No budget or savings alerts right now.
-                  </p>
+                    ✕
+                  </button>
                 </div>
-              )}
-            </div>
-          </section>
-        </>
-      )}
-    </div>
+              </div>
+
+              <div className="mt-4 max-h-[min(65vh,420px)] space-y-3 overflow-y-auto">
+                {notifications.length > 0 ? (
+                  notifications.map((notification) => (
+                    <article
+                      key={notification.id}
+                      className={`rounded-xl p-3 ${styles[notification.type]}`}
+                    >
+                      <p className="text-sm font-bold">
+                        {notification.title}
+                      </p>
+
+                      <p className="mt-1 text-xs opacity-80">
+                        {notification.description}
+                      </p>
+                    </article>
+                  ))
+                ) : (
+                  <div className="py-8 text-center">
+                    <p className="text-2xl">✓</p>
+
+                    <p className="mt-2 text-sm font-semibold text-slate-700">
+                      You're all caught up
+                    </p>
+
+                    <p className="mt-1 text-xs text-slate-400">
+                      No budget or savings alerts right now.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </section>
+          </div>,
+          document.body,
+        )}
+    </>
   )
 }

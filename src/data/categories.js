@@ -18,7 +18,8 @@ export const allCategories = [
 ]
 
 export const navigationItems = [
-  { name: 'Dashboard', path: '/', icon: 'dashboard' },
+  { name: 'Home', path: '/', icon: 'home' },
+  { name: 'Dashboard', path: '/dashboard', icon: 'dashboard' },
   { name: 'Transactions', path: '/transactions', icon: 'transactions' },
   { name: 'Budgets', path: '/budgets', icon: 'budgets' },
   { name: 'Savings Goals', path: '/savings-goals', icon: 'savings' },

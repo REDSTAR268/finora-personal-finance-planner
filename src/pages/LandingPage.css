@@ -1,0 +1,871 @@
+
+/* =========================================
+   FINORA HOME PAGE
+   White background in both light and dark mode
+========================================= */
+
+.app-shell:has(.finora-home) {
+  min-height: 100vh;
+  background: #ffffff !important;
+  color: #102b59;
+}
+
+.app-shell:has(.finora-home) .app-topbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #edf2f8;
+}
+
+.app-shell:has(.finora-home) > .starfield {
+  display: none;
+}
+
+.finora-home {
+  --home-blue: #1675f8;
+  --home-cyan: #20b6d8;
+  --home-ink: #102b59;
+  --home-muted: #587293;
+
+  min-height: calc(100vh - 56px);
+  color: var(--home-ink);
+  padding: 8px 4px 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #edf2f8;
+  border-radius: 24px;
+  color-scheme: light;
+}
+
+.finora-home *,
+.finora-home *::before,
+.finora-home *::after {
+  box-sizing: border-box;
+}
+
+.finora-home a {
+  text-decoration: none;
+}
+
+.finora-home button {
+  font: inherit;
+}
+
+.finora-home .home-container {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.finora-home .home-section {
+  padding-block: 76px;
+}
+
+.finora-home .home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1675f8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.finora-home .home-eyebrow::before {
+  width: 22px;
+  height: 2px;
+  content: '';
+  background: #1675f8;
+  border-radius: 99px;
+}
+
+.finora-home .home-heading {
+  max-width: 700px;
+  margin: 14px 0 16px;
+  color: #102b59;
+  font-size: clamp(30px, 4.5vw, 48px);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.finora-home .home-description {
+  max-width: 570px;
+  color: #587293;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.finora-home .home-primary-button,
+.finora-home .home-secondary-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 750;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.finora-home .home-primary-button {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1675f8, #0756d9);
+  box-shadow: 0 10px 24px rgba(22, 117, 248, 0.2);
+}
+
+.finora-home .home-primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(22, 117, 248, 0.28);
+}
+
+.finora-home .home-secondary-button {
+  color: #1769d2;
+  background: #ffffff;
+  border: 1px solid #dce8f7;
+}
+
+.finora-home .home-secondary-button:hover {
+  transform: translateY(-2px);
+  background: #f3f8ff;
+}
+
+/* HERO */
+
+.finora-home .home-hero {
+  position: relative;
+  display: grid;
+  min-height: 490px;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 36px;
+  padding: 58px 38px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(76, 157, 255, 0.1), transparent 32%),
+    linear-gradient(145deg, #ffffff 0%, #f5faff 100%);
+  border: 1px solid #e8f1fc;
+  border-radius: 24px;
+}
+
+.finora-home .home-hero::before {
+  position: absolute;
+  top: -100px;
+  right: -90px;
+  width: 300px;
+  height: 300px;
+  content: '';
+  border: 1px solid rgba(22, 117, 248, 0.1);
+  border-radius: 50%;
+}
+
+.finora-home .home-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.finora-home .home-hero h1 {
+  max-width: 590px;
+  margin: 18px 0;
+  color: #102b59;
+  font-size: clamp(38px, 5vw, 62px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+}
+
+.finora-home .home-hero h1 span {
+  color: #1675f8;
+}
+
+.finora-home .home-hero-description {
+  max-width: 490px;
+  color: #587293;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.finora-home .home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.finora-home .home-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 25px;
+  color: #7890ad;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.finora-home .home-hero-note span {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  color: #16845b;
+  background: #e8f8f0;
+  border-radius: 50%;
+}
+
+/* HERO ILLUSTRATION */
+
+.finora-home .home-visual {
+  position: relative;
+  display: flex;
+  min-height: 340px;
+  align-items: center;
+  justify-content: center;
+}
+
+.finora-home .home-visual-card {
+  position: relative;
+  width: min(100%, 390px);
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e6eef9;
+  border-radius: 22px;
+  box-shadow: 0 25px 65px rgba(31, 82, 145, 0.12);
+  transform: rotate(-2deg);
+}
+
+.finora-home .home-visual-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.finora-home .home-visual-label {
+  color: #7890ad;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.finora-home .home-visual-period {
+  padding: 6px 10px;
+  color: #1769d2;
+  background: #eef6ff;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.finora-home .home-visual-balance {
+  margin-top: 24px;
+  color: #102b59;
+  font-size: 34px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+.finora-home .home-visual-change {
+  margin-top: 7px;
+  color: #16845b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.finora-home .home-chart {
+  display: flex;
+  height: 125px;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eaf0f7;
+}
+
+.finora-home .home-chart-bar {
+  flex: 1;
+  min-width: 10px;
+  background: linear-gradient(180deg, #55a6ff, #1675f8);
+  border-radius: 7px 7px 3px 3px;
+  animation: home-bar-rise 900ms ease both;
+  transform-origin: bottom;
+}
+
+.finora-home .home-chart-bar:nth-child(1) { height: 35%; }
+.finora-home .home-chart-bar:nth-child(2) { height: 55%; }
+.finora-home .home-chart-bar:nth-child(3) { height: 43%; }
+.finora-home .home-chart-bar:nth-child(4) { height: 75%; }
+.finora-home .home-chart-bar:nth-child(5) { height: 62%; }
+.finora-home .home-chart-bar:nth-child(6) { height: 88%; }
+.finora-home .home-chart-bar:nth-child(7) { height: 100%; }
+
+.finora-home .home-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: #9aabc0;
+  font-size: 9px;
+}
+
+.finora-home .home-floating-card {
+  position: absolute;
+  right: -4px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 16px;
+  background: #ffffff;
+  border: 1px solid #e8eff8;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(31, 82, 145, 0.1);
+  animation: home-float 4s ease-in-out infinite;
+}
+
+.finora-home .home-floating-icon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  color: #16845b;
+  background: #e9f8f1;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.finora-home .home-floating-title {
+  color: #102b59;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.finora-home .home-floating-subtitle {
+  margin-top: 3px;
+  color: #8a9cb3;
+  font-size: 9px;
+}
+
+/* TRUST STRIP */
+
+.finora-home .home-trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 27px 15px;
+  border-bottom: 1px solid #edf2f8;
+}
+
+.finora-home .home-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.finora-home .home-trust-icon {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #1675f8;
+  background: #eef6ff;
+  border-radius: 12px;
+  font-size: 17px;
+}
+
+.finora-home .home-trust-title {
+  color: #18375f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.finora-home .home-trust-description {
+  margin-top: 3px;
+  color: #8296b0;
+  font-size: 10px;
+}
+
+/* SECTION HEADERS */
+
+.finora-home .home-section-header {
+  max-width: 650px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.finora-home .home-section-header .home-heading {
+  margin-inline: auto;
+}
+
+.finora-home .home-section-header .home-description {
+  margin-inline: auto;
+}
+
+/* FEATURES */
+
+.finora-home .home-features {
+  background: #ffffff;
+}
+
+.finora-home .home-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.finora-home .home-feature-card {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e9f0f8;
+  border-radius: 18px;
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.finora-home .home-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #c8def8;
+  box-shadow: 0 16px 35px rgba(31, 82, 145, 0.08);
+}
+
+.finora-home .home-feature-icon {
+  display: flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  color: #1675f8;
+  background: #edf6ff;
+  border-radius: 14px;
+  font-size: 21px;
+}
+
+.finora-home .home-feature-title {
+  margin-top: 19px;
+  color: #18375f;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.finora-home .home-feature-description {
+  margin-top: 9px;
+  color: #7187a3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ABOUT */
+
+.finora-home .home-about {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 55px;
+  padding: 50px;
+  background: #f5f9ff;
+  border: 1px solid #eaf1fa;
+  border-radius: 22px;
+}
+
+.finora-home .home-about-visual {
+  position: relative;
+  display: flex;
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+}
+
+.finora-home .home-about-orbit {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px dashed #a8cafa;
+  border-radius: 50%;
+}
+
+.finora-home .home-about-logo {
+  position: relative;
+  display: flex;
+  width: 112px;
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #e0edfc;
+  border-radius: 30px;
+  box-shadow: 0 15px 40px rgba(31, 82, 145, 0.1);
+}
+
+.finora-home .home-about-dot {
+  position: absolute;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: #1675f8;
+  background: #ffffff;
+  border: 1px solid #e3eefc;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(31, 82, 145, 0.08);
+}
+
+.finora-home .home-about-dot.one { top: 17px; left: 23%; }
+.finora-home .home-about-dot.two { right: 16%; top: 44%; }
+.finora-home .home-about-dot.three { bottom: 13px; left: 34%; }
+
+.finora-home .home-about-copy .home-heading {
+  font-size: clamp(29px, 3.6vw, 42px);
+}
+
+.finora-home .home-about-points {
+  display: grid;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.finora-home .home-about-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #526e91;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.finora-home .home-about-check {
+  display: flex;
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #16845b;
+  background: #e3f7ed;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* HOW IT WORKS */
+
+.finora-home .home-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.finora-home .home-step-card {
+  position: relative;
+  padding: 27px;
+  background: #ffffff;
+  border: 1px solid #e9f0f8;
+  border-radius: 18px;
+}
+
+.finora-home .home-step-number {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: #1675f8;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.finora-home .home-step-title {
+  margin-top: 19px;
+  color: #18375f;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.finora-home .home-step-description {
+  margin-top: 9px;
+  color: #7187a3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* CTA */
+
+.finora-home .home-cta {
+  position: relative;
+  padding: 52px 35px;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(120deg, #1675f8, #0756d9);
+  border-radius: 23px;
+}
+
+.finora-home .home-cta::before,
+.finora-home .home-cta::after {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  content: '';
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+}
+
+.finora-home .home-cta::before {
+  top: -125px;
+  left: -55px;
+}
+
+.finora-home .home-cta::after {
+  right: -60px;
+  bottom: -145px;
+}
+
+.finora-home .home-cta h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: 0 auto;
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.finora-home .home-cta p {
+  position: relative;
+  z-index: 1;
+  max-width: 510px;
+  margin: 15px auto 24px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.finora-home .home-cta .home-primary-button {
+  position: relative;
+  z-index: 1;
+  color: #1769d2;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* FOOTER */
+
+.finora-home .home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 5px 10px;
+  color: #8a9cb3;
+  font-size: 11px;
+}
+
+.finora-home .home-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #18375f;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.finora-home .home-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.finora-home .home-footer-links a {
+  color: #7187a3;
+  transition: color 160ms ease;
+}
+
+.finora-home .home-footer-links a:hover {
+  color: #1675f8;
+}
+
+/* ANIMATIONS */
+
+@keyframes home-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes home-bar-rise {
+  from {
+    transform: scaleY(0.1);
+    opacity: 0.3;
+  }
+
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .finora-home .home-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 45px 30px;
+  }
+
+  .finora-home .home-hero-content {
+    max-width: 650px;
+  }
+
+  .finora-home .home-visual {
+    min-height: 300px;
+  }
+
+  .finora-home .home-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .finora-home .home-about {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 35px;
+  }
+
+  .finora-home .home-about-visual {
+    min-height: 230px;
+  }
+}
+
+@media (max-width: 600px) {
+  .finora-home {
+    padding: 4px 0 18px;
+    border-radius: 16px;
+    border-color: transparent;
+  }
+
+  .finora-home .home-container {
+    padding-inline: 15px;
+  }
+
+  .finora-home .home-section {
+    padding-block: 48px;
+  }
+
+  .finora-home .home-hero {
+    min-height: auto;
+    gap: 15px;
+    padding: 35px 20px 25px;
+    border-radius: 17px;
+  }
+
+  .finora-home .home-hero h1 {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+
+  .finora-home .home-hero-description {
+    font-size: 13px;
+  }
+
+  .finora-home .home-hero-actions {
+    flex-direction: column;
+  }
+
+  .finora-home .home-hero-actions a {
+    width: 100%;
+  }
+
+  .finora-home .home-visual {
+    min-height: 270px;
+    padding: 10px 0;
+  }
+
+  .finora-home .home-visual-card {
+    padding: 19px;
+  }
+
+  .finora-home .home-visual-balance {
+    font-size: 29px;
+  }
+
+  .finora-home .home-floating-card {
+    right: -2px;
+    bottom: 2px;
+    padding: 10px 12px;
+  }
+
+  .finora-home .home-trust {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px 8px;
+  }
+
+  .finora-home .home-trust-item {
+    justify-content: flex-start;
+  }
+
+  .finora-home .home-feature-grid,
+  .finora-home .home-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .finora-home .home-feature-card,
+  .finora-home .home-step-card {
+    padding: 21px;
+  }
+
+  .finora-home .home-about {
+    gap: 15px;
+    padding: 25px 19px;
+  }
+
+  .finora-home .home-about-visual {
+    min-height: 210px;
+  }
+
+  .finora-home .home-about-orbit {
+    width: 190px;
+    height: 190px;
+  }
+
+  .finora-home .home-cta {
+    padding: 42px 20px;
+    border-radius: 17px;
+  }
+
+  .finora-home .home-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-inline: 5px;
+  }
+
+  .finora-home .home-footer-links {
+    gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finora-home *,
+  .finora-home *::before,
+  .finora-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
